@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: "Inter", system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-lg-gray-50 text-lg-gray-900;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-lg-gray-200 p-6;
+  }
+
+  .btn-primary {
+    @apply bg-lg-red text-white px-4 py-2 rounded-lg font-medium hover:bg-lg-red-dark transition-colors focus:outline-none focus:ring-2 focus:ring-lg-red focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply bg-lg-gray-100 text-lg-gray-700 px-4 py-2 rounded-lg font-medium hover:bg-lg-gray-200 transition-colors focus:outline-none focus:ring-2 focus:ring-lg-gray-300 focus:ring-offset-2;
+  }
+
+  .input-field {
+    @apply px-3 py-2 border border-lg-gray-300 rounded-lg text-sm text-lg-gray-700 focus:outline-none focus:ring-2 focus:ring-lg-red focus:border-transparent;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+}

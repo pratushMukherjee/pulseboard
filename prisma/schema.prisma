@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./pulseboard.db"
+}
+
+model Device {
+  id           String             @id @default(cuid())
+  name         String
+  type         String             // WASHER, REFRIGERATOR, HVAC, TV, DISHWASHER
+  model        String
+  serialNumber String             @unique
+  location     String
+  status       String             @default("ONLINE") // ONLINE, OFFLINE, MAINTENANCE
+  installDate  DateTime
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  telemetry    TelemetryReading[]
+  anomalies    Anomaly[]
+
+  @@index([type])
+  @@index([status])
+}
+
+model TelemetryReading {
+  id                 String    @id @default(cuid())
+  deviceId           String
+  timestamp          DateTime
+  energyKwh          Float
+  temperatureCelsius Float
+  vibrationLevel     Float
+  cycleCount         Int
+  humidity           Float?
+  metadata           String?   // JSON string for SQLite compatibility
+  device             Device    @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  anomalies          Anomaly[]
+
+  @@index([deviceId])
+  @@index([timestamp])
+  @@index([deviceId, timestamp])
+}
+
+model Anomaly {
+  id          String           @id @default(cuid())
+  deviceId    String
+  telemetryId String
+  type        String           // ENERGY_SPIKE, TEMPERATURE_ANOMALY, VIBRATION_EXCESS, CYCLE_IRREGULAR
+  severity    String           // LOW, MEDIUM, HIGH, CRITICAL
+  description String
+  detectedAt  DateTime         @default(now())
+  resolved    Boolean          @default(false)
+  device      Device           @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  telemetry   TelemetryReading @relation(fields: [telemetryId], references: [id], onDelete: Cascade)
+
+  @@index([deviceId])
+  @@index([severity])
+  @@index([type])
+  @@index([detectedAt])
+}
